@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Quem Sou Eu? — Falsos Amigos do Espanhol</title>
+  <meta name="description" content="Jogo educativo sobre falsos amigos do espanhol. Teste seus conhecimentos em 20 perguntas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fraunces:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Fundo com gradiente animado -->
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <main id="app" class="app">
+    <!-- =================== TELA INICIAL =================== -->
+    <section id="screen-home" class="screen screen-active" aria-label="Tela inicial">
+      <div class="card glass home-card">
+        <div class="brand">
+          <span class="brand-badge">ES → PT</span>
+          <h1 class="brand-title">Quem Sou Eu?</h1>
+          <p class="brand-subtitle">Falsos Amigos do Espanhol</p>
+        </div>
+
+        <p class="home-text">
+          Palavras parecidas em espanhol e português, mas com significados muito diferentes.
+          Descubra quem é quem em <strong>20 perguntas</strong>!
+        </p>
+
+        <div class="rules">
+          <div class="rule"><span>⏱️</span><p>15 segundos por pergunta</p></div>
+          <div class="rule"><span>✅</span><p>+10 pontos por acerto</p></div>
+          <div class="rule"><span>❌</span><p>−10 pontos por erro</p></div>
+          <div class="rule"><span>🏆</span><p>Top 3 no ranking local</p></div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Seu nome</span>
+          <input id="player-name" type="text" maxlength="18" placeholder="Digite seu nome" autocomplete="off" />
+        </label>
+
+        <button id="btn-start" class="btn btn-primary btn-lg">
+          <span>Começar a jogar</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        </button>
+
+        <button id="btn-show-ranking" class="btn btn-ghost">Ver ranking</button>
+      </div>
+    </section>
+
+    <!-- =================== TELA DE CARREGAMENTO =================== -->
+    <section id="screen-loading" class="screen" aria-label="Carregando">
+      <div class="card glass loading-card">
+        <div class="loader" aria-hidden="true">
+          <div class="loader-ring"></div>
+          <div class="loader-ring loader-ring-2"></div>
+          <div class="loader-core">¿?</div>
+        </div>
+        <h2 class="loading-title">Preparando o jogo…</h2>
+        <p class="loading-sub">Embaralhando perguntas e afiando as dicas</p>
+      </div>
+    </section>
+
+    <!-- =================== TELA DO JOGO =================== -->
+    <section id="screen-game" class="screen" aria-label="Jogo em andamento">
+      <header class="game-header glass">
+        <div class="hud">
+          <div class="hud-item">
+            <span class="hud-label">Pergunta</span>
+            <span class="hud-value"><span id="q-current">1</span>/<span id="q-total">20</span></span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Pontos</span>
+            <span id="score" class="hud-value">0</span>
+          </div>
+          <div class="hud-item hud-timer">
+            <span class="hud-label">Tempo</span>
+            <span id="timer" class="hud-value">15</span>
+          </div>
+        </div>
+
+        <div class="hud-item">
+  <span class="hud-label">Vidas</span>
+  <span id="lives" class="hud-value">❤️❤️❤️</span>
+</div>
+
+<div class="hud-item">
+  <span class="hud-label">Combo</span>
+  <span id="combo" class="hud-value">0🔥</span>
+</div>
+
+
+        <div class="progress" aria-hidden="true">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div class="xp-row">
+          <div class="xp-track"><div id="xp-bar" class="xp-bar"></div></div>
+          <span id="xp-label" class="xp-label">0 XP</span>
+        </div>
+      </header>
+
+      <div class="card glass quiz-card" id="quiz-card">
+        <div class="word-pill">
+          <span class="word-flag">🇪🇸</span>
+          <span id="word" class="word">—</span>
+        </div>
+        <h2 class="quiz-title">Quem sou eu?</h2>
+        <p class="quiz-help">Escolha o <em>verdadeiro</em> significado em português.</p>
+
+        <div id="options" class="options"></div>
+
+        <div id="explanation" class="explanation" hidden>
+          <div class="explanation-head">
+            <span id="result-icon" class="result-icon">✓</span>
+            <span id="result-text" class="result-text">Correto!</span>
+          </div>
+          <p id="explanation-text" class="explanation-text"></p>
+          <button id="btn-next" class="btn btn-primary">Próxima →</button>
+        </div>
+      </div>
+
+      <!-- Flutuante de XP +10 / -10 -->
+      <div id="xp-float" class="xp-float" aria-hidden="true"></div>
+    </section>
+
+    <!-- =================== TELA FINAL =================== -->
+    <section id="screen-end" class="screen" aria-label="Resultado final">
+      <canvas id="confetti" class="confetti"></canvas>
+
+      <div class="card glass end-card">
+        <div id="medal" class="medal">🥇</div>
+        <h2 id="end-title" class="end-title">Excelente!</h2>
+        <p id="end-sub" class="end-sub">Você dominou os falsos amigos.</p>
+
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Pontuação</span><span id="stat-score" class="stat-value">0</span></div>
+          <div class="stat"><span class="stat-label">Acertos</span><span id="stat-hits" class="stat-value">0</span></div>
+          <div class="stat"><span class="stat-label">Erros</span><span id="stat-miss" class="stat-value">0</span></div>
+          <div class="stat"><span class="stat-label">Tempo</span><span id="stat-time" class="stat-value">0s</span></div>
+        </div>
+
+        <div class="record glass-inner">
+          <span class="record-label">Recordista</span>
+          <span id="record-holder" class="record-holder">—</span>
+        </div>
+
+        <div class="ranking">
+          <h3>Top 3</h3>
+          <ol id="ranking-list" class="ranking-list"></ol>
+        </div>
+
+        <details class="review">
+          <summary>📚 Revisão completa do conteúdo</summary>
+          <ul id="review-list" class="review-list"></ul>
+        </details>
+
+        <div class="end-actions">
+          <button id="btn-play-again" class="btn btn-primary">Jogar novamente</button>
+          <button id="btn-home" class="btn btn-ghost">Tela inicial</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== MODAL RANKING =================== -->
+    <div id="modal-ranking" class="modal" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="card glass modal-card">
+        <h3>🏆 Ranking — Top 3</h3>
+        <ol id="modal-ranking-list" class="ranking-list"></ol>
+        <button class="btn btn-ghost" data-close>Fechar</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">Integrantes: Fernanda D, Fernanda R, <br>
+    Amanda e Fabricio Turma:202</footer>
+
+  <script type="module" src="./firebase.js"></script>
+<script src="./script.js" defer></script>
+</body>
+</html>
